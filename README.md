@@ -2,19 +2,24 @@
 
 **Ramanand Garg | Enrolment ID: 2601040066**
 
+- **Live Public App (Netlify):** https://skillswap-2601040066.netlify.app
+- **GitHub Repository:** `git@github.com:Aryanngarg/skillswap.git`
+
 A peer-to-peer student skill exchange built with plain HTML, Tailwind CSS (CDN), vanilla JavaScript, and Supabase PostgreSQL. Students teach and learn 30/60-minute sessions using time credits instead of money.
 
 ---
 
 ## Files
 
-- `index.html` — Botanical Earth UI (Header, Marketplace, Wallet, My Sessions, Mentor Desk, Slot Picker & Confirmation modals)
+- `index.html` — Mobile-first Lime & Ink UI (Welcome, Marketplace, Skill Detail modal, Wallet, My Sessions, Mentor Desk, Confirmation modal)
 - `config.js` — Public Supabase project URL and `anon` key only (no `service_role` key)
 - `api.js` — Supabase REST reads and RPC wrappers (`book_slot`, `cancel_booking`, `complete_booking`, `rate_booking`, `create_offer`, `reset_demo`)
-- `app.js` — UI state, search/filter/sort, modal flows, and full refresh after every action and member switch
+- `app.js` — UI state, search/filter/sort, 3D hover/step effects, modal flows, and full refresh after every action and member switch
+- `images/*.svg` — Original 3D and category SVG illustrations
 - `schema.sql` — Tables (`members`, `offers`, `slots`, `bookings`, `ledger`), computed views (`member_balances`, `offer_summaries`), RLS policies, and `SECURITY DEFINER` RPCs
 - `seed.sql` — Relative `now()` seed script loaded from `SkillSwap_dataset.csv`
 - `ledger.csv` — Exported verified credit ledger snapshot
+- `netlify.toml` — Netlify static publish config (`publish = "."`)
 
 ---
 
@@ -75,5 +80,4 @@ This is a zero-build static site (`index.html`, `config.js`, `api.js`, `app.js`)
 
 ## Known Issues
 
-- **Cloud hosting deployment**: Automated Vercel MCP project creation returned `403 forbidden` for the scoped token, so production deployment should be run once locally via `npx vercel --prod` or Netlify Drop as documented above.
-- **Browser end-to-end test**: The automated browser UI verification subagent was cancelled mid-run by user action; UI asset serving (`200` on HTML/JS/SVGs), JS syntax (`node --check`), live Supabase REST reads + `reset_demo` RPC + RLS write rejection (`401`), and all 12 PostgreSQL `anon` RPC test cases were verified directly.
+- **Browser end-to-end test**: The automated browser UI verification subagent was cancelled mid-run by user action; live Netlify public HTTP asset serving (`200` on `/`, HTML/JS/SVGs), JS syntax (`node --check`), live Supabase REST reads + `reset_demo` RPC + RLS write rejection (`401`), and all 12 PostgreSQL `anon` RPC test cases were verified directly.
