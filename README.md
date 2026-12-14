@@ -2,7 +2,8 @@
 
 **Ramanand Garg | Enrolment ID: 2601040066**
 
-- **Live Public App (Netlify):** https://skillswap-2601040066.netlify.app
+- **Live Public App (Netlify):** https://skillswap-aryann.netlify.app
+- 
 - **GitHub Repository:** `git@github.com:Aryanngarg/skillswap.git`
 
 A peer-to-peer student skill exchange built with plain HTML, Tailwind CSS (CDN), vanilla JavaScript, and Supabase PostgreSQL. Students teach and learn 30/60-minute sessions using time credits instead of money.
